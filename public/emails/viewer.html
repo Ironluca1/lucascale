@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>Jobs mail | LucaScale</title>
+  <link rel="icon" href="/assets/logo-dark.png" type="image/png">
+  <script src="/js/lucascale-theme.js"></script>
+  <link rel="stylesheet" href="/css/lucascale-home.css">
+  <link rel="stylesheet" href="/css/lucascale-email.css">
+  <script defer src="/js/lucascale-email.js"></script>
+</head>
+<body class="mail-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="LucaScale home"><img src="/assets/logo.png" width="48" height="48" alt="">LucaScale</a>
+      <p class="mail-kicker" id="mail-kicker">Jobs inbox</p>
+      <button class="theme-switch" type="button" role="switch" aria-label="Dark mode" aria-checked="false" hidden>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+      </button>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <p class="mail-status" id="mail-status" role="status">Opening this message</p>
+    <article class="mail-sheet" id="mail-sheet" hidden>
+      <header class="mail-head">
+        <p class="mail-label" id="mail-label">Jobs application</p>
+        <h1 id="mail-subject"></h1>
+        <dl class="mail-meta">
+          <div><dt>From</dt><dd id="mail-from"></dd></div>
+          <div><dt>To</dt><dd id="mail-to"></dd></div>
+          <div><dt>Date</dt><dd id="mail-date"></dd></div>
+          <div id="mail-job-row"><dt>Job ID</dt><dd id="mail-job-id"></dd></div>
+        </dl>
+        <p class="mail-private" id="mail-private">Keep this job ID private. Do not share it publicly.</p>
+        <div class="mail-status-edit" id="mail-status-edit">
+          <label for="mail-job-status">Status
+            <select id="mail-job-status">
+              <option value="received">Received</option>
+              <option value="in_review">In review</option>
+              <option value="closed">Closed</option>
+            </select>
+          </label>
+          <button type="button" id="mail-status-save">Save status</button>
+          <p class="mail-status-note" id="mail-status-note" role="status"></p>
+        </div>
+      </header>
+      <section class="mail-attachments" id="mail-attachments" hidden>
+        <h2>Attachments</h2>
+        <ul id="mail-attachment-list"></ul>
+      </section>
+      <section class="mail-body" aria-label="Message">
+        <iframe id="mail-html" title="Email body" sandbox="" hidden></iframe>
+        <pre id="mail-text" hidden></pre>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

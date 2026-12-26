@@ -1,0 +1,198 @@
+/* Scoped to the public account gate. Load after the existing business stylesheet. */
+@font-face {
+  font-family: LSBody; src: url("../assets/fonts/instrument-sans.woff2") format("woff2");
+  font-weight: 400 700; font-display: swap;
+}
+@font-face {
+  font-family: LSBrand; src: url("../assets/fonts/syne.woff2") format("woff2");
+  font-weight: 400 800; font-display: swap;
+}
+.ls-preview { margin: 0; background: #f8f7f3 }
+#root .gate {
+  --surface: #f8f7f3; --text: #181817; --muted: #565651;
+  --field: #fff; --edge: #83837f; --orange: #ff4c1c; --hover: #ae310d;
+  --danger: #a12c15; --teal: #006955; --pad: clamp(32px, 4vw, 72px);
+  color-scheme: light; background: var(--surface); color: var(--text);
+  font: 400 16px/1.5 LSBody, Arial, sans-serif;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh; min-height: 100svh; width: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+[data-theme="dark"] #root .gate {
+  --surface: #141413; --text: #f8f7f3; --muted: #c1c1ba; --edge: #85857e;
+  --field: #20201e; --hover: #ff8868; --danger: #ff9784; --teal: #8bdaba;
+  color-scheme: dark;
+}
+.gate, .gate * { box-sizing: border-box }
+.gate [hidden] { display: none !important }
+.gate ::selection { background: #ffcebf; color: #181817 }
+.gate .gate-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  grid-area: 1/1; padding: 28px var(--pad) 0;
+}
+.gate .gate-brand {
+  font: 700 23px/1 LSBrand, sans-serif; letter-spacing: -.03em; text-decoration: none;
+  display: inline-flex; gap: 4px; align-items: center; color: inherit;
+}
+.gate .gate-brand img { width: 48px; height: 48px; margin-left: -10px; filter: brightness(0) }
+[data-theme="dark"] .gate .gate-brand img { filter: none }
+.gate .theme-switch, .gate .ls-back {
+  display: inline-flex; align-items: center; justify-content: center;
+  font: 500 15px/1.4 LSBody, sans-serif; color: var(--text); min-height: 44px;
+}
+.gate .theme-switch { background: none; border: 0; border-radius: 50%; width: 44px; margin-right: -10px; cursor: pointer; padding: 0 }
+.gate .theme-switch:hover { background: color-mix(in srgb, currentColor 9%, transparent) }
+.gate .theme-switch svg,.gate .ls-back svg {
+  display: block; width: 21px; height: 21px; stroke: currentColor; fill: none;
+  stroke-linejoin: round; stroke-linecap: round; stroke-width: 1.8;
+}
+.gate .theme-switch[aria-checked="false"] .sun,.gate .theme-switch[aria-checked="true"] .moon { display: none }
+.gate .ls-navigation { grid-area: 3/1; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 var(--pad) 28px; flex-wrap: wrap }
+.gate .ls-back { gap: 8px; text-decoration: none }
+.gate .ls-imprint { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; color: var(--muted); text-decoration: none }
+.gate .ls-imprint:hover { text-decoration: underline; text-underline-offset: 4px; color: var(--hover) }
+.gate .ls-back svg { width: 18px; height: 18px }
+.gate .gate-center {
+  grid-area: 2/1; width: min(440px, 100% - var(--pad) * 2); margin: auto;
+  display: flex; flex-direction: column; justify-content: center; align-items: stretch;
+  padding: clamp(40px, 6vh, 80px) 0;
+}
+.gate .gate-card { width: 100%; background: transparent; padding: 0; margin: 0; border: 0; box-shadow: none; border-radius: 0 }
+.gate .gate-mark { display: none }
+.gate .gate-card h1 {
+  margin: 0 0 0 -.035em; color: var(--text); text-align: left;
+  font: 580 clamp(52px, 5vw, 80px)/1.06 LSBody, Arial, sans-serif; letter-spacing: -.04em;
+}
+.gate .gate-card h1::after { content: "."; color: var(--orange) }
+.gate .gate-switch { font-size: 17px; color: var(--muted); margin: 12px 0 36px; text-align: left }
+.gate .text-button, .gate .gate-legal a {
+  font: inherit; color: var(--text); text-decoration: underline;
+  text-decoration-color: var(--orange); text-underline-offset: 4px;
+  background: transparent; border: none; padding: 0; cursor: pointer;
+}
+.gate .text-button { font-weight: 600 }
+.gate .gate-card form { margin: 0 }
+.gate .gate-card label, .gate label.sr-only[for="email"] {
+  display: block; position: static; clip: auto; clip-path: none; width: auto; height: auto;
+  overflow: visible; white-space: normal; font-size: 16px; font-weight: 550; margin: 20px 0 8px;
+}
+.gate .gate-card input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]) {
+  width: 100%; min-height: 56px; padding: 14px 16px;
+  font: 400 16px/1.5 LSBody,Arial,sans-serif; border-radius: 4px; border: 1px solid var(--edge);
+  color: var(--text); background: var(--field); caret-color: var(--hover);
+}
+.gate input::placeholder { color: var(--muted); opacity: 1 }
+.gate .gate-card .field-status { font-size: 14px; margin: 8px 0 0; color: var(--muted) }
+.gate .gate-card .field-status.bad { color: var(--danger) }
+.gate .gate-card .field-status.ok { color: var(--teal) }
+.gate .gate-card .continue {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; min-height: 56px; margin-top: 24px; padding: 12px 20px;
+  background: var(--text); color: var(--surface); border-radius: 4px; border: 0;
+  text-decoration: none; font: 600 17px/1.5 LSBody,Arial,sans-serif; cursor: pointer;
+}
+.gate .continue::after {
+  content: ""; flex: none; width: 19px; height: 16px; background: currentColor;
+  clip-path: polygon(0 44%,81% 44%,51% 9%,58% 0,100% 50%,58% 100%,51% 91%,81% 56%,0 56%);
+}
+.gate .gate-card .continue:hover:not(:disabled) { background: var(--orange); color: #111 }
+.gate .gate-card .continue:disabled { opacity: .5; cursor: default }
+.gate .gate-legal, .gate .ls-note { color: var(--muted); margin: 20px 0 0; font-size: 14px; text-align: left; text-wrap: pretty }
+.gate .ls-note { border-top: 1px solid var(--edge); padding-top: 16px; margin-top: 32px }
+.gate .ls-back:hover,.gate .gate-legal a:hover,.gate .text-button:hover { color: var(--hover) }
+.gate :is(a,button):focus-visible,.gate .gate-card input:focus { outline: 2px solid var(--hover); outline-offset: 3px }
+/* A single vermilion lane follows the curve of the track. */
+.gate .ls-business {
+  grid-area: 1/2/4/3; margin: 20px 20px 20px 0;
+  position: relative; isolation: isolate; overflow: hidden;
+  border-radius: 8px; background: #121212; color: #faf9f5;
+  display: flex; align-items: flex-end; min-width: 0;
+  padding: clamp(32px,3.8vw,72px);
+}
+.gate .ls-caption { position: relative; z-index: 1 }
+.gate .ls-title {
+  margin: 0; font: 520 clamp(30px,2.7vw,52px)/1.12 LSBody,Arial,sans-serif;
+  letter-spacing: -.035em;
+}
+.gate .ls-copy {
+  margin: 12px 0 0; color: #c1c0bd; font: 400 clamp(16px,1.22vw,21px)/1.45 LSBody,Arial,sans-serif;
+  text-wrap: pretty;
+}
+.gate .ls-bend { position: absolute; inset: 0 0 10%; overflow: hidden; z-index: -1; -webkit-mask-image: linear-gradient(black 52%,transparent 86%); mask-image: linear-gradient(black 52%,transparent 86%) }
+.gate .ls-bend i {
+  position: absolute; width: 160%; height: 130%;
+  bottom: calc(14% + var(--i) * 5.9%); right: calc(-21% + var(--i) * 8%);
+  border-bottom-right-radius: 31.25% 54%;
+  transform-origin: bottom right; transform: skewX(-18deg) rotate(-5deg);
+  background: #202022;
+  box-shadow: inset -1px -1px 1px #929294, inset -16px -8px 30px #39393b,
+              8px 12px 20px #000b, 0 4px 3px #0009;
+}
+.gate .ls-bend i:nth-child(6) { background: var(--orange); box-shadow: inset -1px -1px 1px #ffae91, 4px 8px 14px #000a }
+[data-theme="dark"] .gate .ls-business { outline: 1px solid #353533; outline-offset: -1px }
+.gate .ls-bend::after { content: ""; position: absolute; inset: 0; background: linear-gradient(118deg, #0008, transparent 56%, #0005) }
+@media (min-width: 781px) and (max-height: 690px) {
+  .gate .ls-bend { bottom: 20% }
+  .gate .ls-business { padding-block: 36px }
+}
+@media (forced-colors: active) {
+  .gate .ls-bend { display: none }
+}
+@media (max-height: 920px) and (min-width: 781px) {
+  .gate .gate-bar { padding-top: 16px }
+  .gate .gate-center { padding-block: 28px }
+  .gate .ls-navigation { margin-bottom: 16px }
+  .gate .gate-card:has(#username):not(:has(.ls-registration[hidden])) h1 { font-size: 52px }
+  .gate .gate-card:has(#username):not(:has(.ls-registration[hidden])) .gate-switch { margin-block: 8px 20px }
+  .gate .gate-card label, .gate label.sr-only[for="email"] { margin-top: 16px }
+}
+@media (max-width: 960px) {
+  #root .gate { grid-template-columns: 55% 45% }
+}
+@media (max-width: 780px) {
+  #root .gate { grid-template-columns: 100%; --pad: clamp(20px, 6vw, 48px) }
+  .gate .gate-bar { padding-top: 12px; padding-bottom: 12px; border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent) }
+  .gate .gate-brand { font-size: 19px }
+  .gate .gate-brand img { width: 40px; height: 40px; margin-left: -8px }
+  .gate .gate-brand::after { content: "Business"; font: 500 15px/1.3 LSBody,sans-serif; letter-spacing: normal; margin-left: 8px; color: var(--muted) }
+  .gate .ls-business { display: none }
+  .gate .gate-center { padding-block: 48px }
+  .gate .gate-switch { margin-bottom: 32px }
+  .gate .ls-navigation { margin-bottom: max(16px, env(safe-area-inset-bottom)) }
+  .gate .gate-card .continue { color: #10100f; background: var(--orange) }
+  .gate .gate-card .continue:hover:not(:disabled) { background: var(--text); color: var(--surface) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .gate .continue, .gate .theme-switch { transition: color .18s ease-out, background-color .18s ease-out }
+}
+@media (forced-colors:active) {
+  .gate .gate-card .continue { border: 1px solid ButtonText }
+}
+
+.gate .ls-lang { color:inherit; font-weight:600; font-size:15px; text-decoration:none; padding:12px; margin-left:auto }
+.gate .ls-note a { color:inherit; display:block; padding-top:12px; text-underline-offset:4px }
+.gate:lang(de) .gate-card h1 { font-size:clamp(34px,4.2vw,68px) }
+@media (max-width:420px) { .gate .gate-brand::after { display:none } }
+@media (prefers-reduced-motion:no-preference) {
+ .gate .ls-bend i:nth-child(6) { animation:lane-enter .72s cubic-bezier(.15,.7,.25,1) }
+ @keyframes lane-enter { from { opacity:.15; translate:-16px 8px } }
+}
+
+
+/* Only the manual colour switch gets a circular reveal. */
+@media (prefers-reduced-motion:no-preference) {
+  /* Capture the target palette immediately, including interactive text. */
+  :root.theme-change :is(a,button,summary), :root.theme-change summary::after { transition:none }
+  :root.theme-change::view-transition-old(root),
+  :root.theme-change::view-transition-new(root) {
+    animation:none; mix-blend-mode:normal;
+  }
+  :root.theme-change::view-transition-new(root) {
+    animation:theme-reveal .43s cubic-bezier(.36,.03,.19,1) both;
+  }
+  @keyframes theme-reveal {
+    from { clip-path:circle(0 at var(--switch-origin)) }
+    to { clip-path:circle(var(--switch-radius) at var(--switch-origin)) }
+  }
+}

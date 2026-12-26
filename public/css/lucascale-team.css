@@ -1,0 +1,51 @@
+.team-page { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column }
+.team-page main { flex: 1; padding-block: clamp(48px, 6vw, 88px) clamp(64px, 8vw, 120px) }
+.team-page footer { margin-top: auto }
+.team-page .return-link {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  font-weight: 500; text-decoration: none;
+}
+.team-page .return-link:hover { text-decoration: underline }
+.team-page h1 { font-size: clamp(44px, 6vw, 88px); margin-block: 12px 16px }
+.team-intro { max-width: 28em; margin-bottom: clamp(40px, 5vw, 64px) }
+.team-intro p { color: var(--muted); font-size: clamp(17px, 1.35vw, 20px); line-height: 1.5; text-wrap: pretty }
+.team-roster {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 6vw, 96px);
+  border-top: 1px solid var(--line);
+  padding-top: clamp(36px, 4vw, 56px);
+}
+.team-member { min-width: 0; display: grid; gap: 20px; align-content: start }
+.team-member img {
+  width: 72px; height: 72px; object-fit: cover; border-radius: 4px;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.team-copy h2 { font: 600 clamp(28px, 2.6vw, 44px)/1.25 var(--brand); letter-spacing: -.03em; padding-bottom: .06em }
+.team-status {
+  margin-top: 12px; display: inline-flex; align-items: center; gap: 10px;
+  color: var(--muted); font-size: 16px; font-weight: 500;
+}
+.team-status::before {
+  content: ""; width: 9px; height: 9px; border-radius: 50%;
+  background: #93928e; flex: none;
+}
+.team-status[data-state="working"] { color: var(--ink) }
+.team-status[data-state="working"]::before { background: #1f8a5b }
+.team-status[data-state="away"]::before { background: #93928e }
+.team-roster[data-state="error"] .team-status { color: var(--muted) }
+@media (prefers-reduced-motion: no-preference) {
+  .team-status[data-state="working"]::before {
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1 }
+    50% { opacity: .45 }
+  }
+}
+@media (max-width: 740px) {
+  .team-roster { grid-template-columns: 1fr; gap: 36px; padding-top: 32px }
+  .team-copy h2 { font-size: 32px }
+}
+.team-page .bar { gap: 16px }
+.team-page .brand { margin-right: auto }

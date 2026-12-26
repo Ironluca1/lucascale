@@ -1,0 +1,33 @@
+{
+  "name": "lucascale",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "build:app": "vite build --config app/vite.config.ts",
+    "watch:app": "vite build --watch --config app/vite.config.ts",
+    "deploy": "npm run build:app && wrangler deploy",
+    "dev": "npm run build:app && concurrently -k npm:watch:app npm:start",
+    "start": "wrangler dev",
+    "test": "vitest",
+    "cf-typegen": "wrangler types"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.4.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.1.4",
+    "concurrently": "9.2.1",
+    "typescript": "^5.5.2",
+    "vite": "7.3.1",
+    "vitest": "~5.0.3",
+    "wrangler": "^4.176.0"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.108.0",
+    "postal-mime": "^4.2.1",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-router-dom": "7.13.0"
+  }
+}

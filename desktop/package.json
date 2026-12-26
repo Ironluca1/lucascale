@@ -1,0 +1,15 @@
+{
+  "name": "lucascale-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Background presence agent for LucaScale team Working status",
+  "scripts": {
+    "start": "node src/index.js",
+    "install-startup": "powershell -ExecutionPolicy Bypass -File ./scripts/install-startup.ps1",
+    "uninstall-startup": "powershell -ExecutionPolicy Bypass -File ./scripts/uninstall-startup.ps1"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.108.0"
+  }
+}

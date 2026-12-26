@@ -1,0 +1,52 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "lucascale",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-16",
+	"compatibility_flags": [
+		"global_fetch_strictly_public"
+	],
+	"assets": {
+		"directory": "./public",
+		"binding": "ASSETS",
+		"not_found_handling": "404-page",
+		"run_worker_first": ["/api/*", "/business", "/business/*", "/emails", "/emails/*"]
+	},
+	"workers_dev": true,
+	"preview_urls": true,
+	"routes": [
+		{ "pattern": "lucascale.xyz", "custom_domain": true },
+		{ "pattern": "www.lucascale.xyz", "custom_domain": true }
+	],
+	// Catch-all @lucascale.xyz → this Worker's email() handler
+	"addresses": ["*@lucascale.xyz"],
+	"vars": {
+		"EMAIL_FORWARD_TO": "compagnoneluca20@gmail.com",
+		"PUBLIC_ORIGIN": "https://lucascale.xyz",
+		"DISCORD_APPLICATION_ID": "1585747740837806283",
+		"DISCORD_GUILD_ID": "1585054231017164883",
+		"DISCORD_JOBS_CHANNEL_ID": "1585746708015480973"
+	},
+	// Private jobs-mail store. R2 is not enabled on this Cloudflare account.
+	"kv_namespaces": [
+		{
+			"binding": "EMAILS",
+			"id": "db8694ffb0d8457abdf512c097b9955f"
+		}
+	],
+	"send_email": [
+		{ "name": "EMAIL", "allowed_sender_addresses": ["jobs@lucascale.xyz"] }
+	],
+	"observability": {
+		"enabled": true,
+		"traces": {
+			"enabled": true
+		}
+	},
+	"upload_source_maps": true
+}
+

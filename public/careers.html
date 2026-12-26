@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" id="top" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Careers | LucaScale</title>
+  <meta name="description" content="Check the status of a LucaScale application with your private job ID.">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="canonical" href="https://lucascale.xyz/careers">
+  <link rel="icon" href="assets/logo-dark.png" type="image/png">
+  <script src="js/lucascale-theme.js"></script>
+  <link rel="stylesheet" href="css/lucascale-home.css">
+  <link rel="stylesheet" href="css/studio.css">
+  <link rel="stylesheet" href="css/lucascale-careers.css">
+  <script defer src="js/lucascale-careers.js"></script>
+</head>
+<body class="careers-page">
+  <svg class="defs" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+    </defs>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="index.html" aria-label="LucaScale home"><img src="assets/logo.png" width="48" height="48" alt="">LucaScale</a>
+      <button class="theme-switch" type="button" role="switch" aria-label="Dark mode" aria-checked="false" hidden>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+      </button>
+      <a class="btn small" href="index.html#contact">Contact <svg aria-hidden="true"><use href="#out"/></svg></a>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <a class="return-link" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Back to home</a>
+    <div class="careers-intro">
+      <h1>Careers<span>.</span></h1>
+      <p>Enter the job ID from your confirmation email to see the current status of your application.</p>
+    </div>
+    <form id="careers-form" class="careers-form" method="post" action="/api/careers/status">
+      <label for="job-id">Job ID
+        <input id="job-id" name="id" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="36" required placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+      </label>
+      <p class="careers-note">Keep this ID private. Do not share it publicly.</p>
+      <button type="submit" class="btn" id="careers-submit">Check status</button>
+      <p id="careers-error" class="careers-error" role="alert" hidden></p>
+    </form>
+    <section id="careers-result" class="careers-result" hidden aria-live="polite" tabindex="-1">
+      <p class="careers-kicker">Current status</p>
+      <h2 id="careers-status"></h2>
+      <p id="careers-status-copy"></p>
+      <button type="button" class="text-link" id="careers-again">Check another ID</button>
+    </section>
+  </main>
+  <footer class="dark">
+    <div class="wrap">
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> LucaScale</span>
+        <a href="privacy.html">Privacy</a><a href="impressum.html">Impressum</a>
+        <a class="back" href="#top">Back to top <svg aria-hidden="true"><use href="#down"/></svg></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

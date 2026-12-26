@@ -1,0 +1,29 @@
+# Local only — copy to .dev.vars (gitignored)
+# Use NEW Discord webhooks; do not reuse ones pasted in chat.
+# Contact form
+DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/REPLACE/ME
+# Inbound email previews
+DISCORD_EMAIL_WEBHOOK_URL=https://discord.com/api/webhooks/REPLACE/ME
+# jobs@ inbound email previews
+DISCORD_JOBS_WEBHOOK_URL=https://discord.com/api/webhooks/REPLACE/ME
+# Personal inbox: luca.treabing@
+DISCORD_TRAEBING_WEBHOOK_URL=https://discord.com/api/webhooks/REPLACE/ME
+# Personal inbox: luca.bottin@
+DISCORD_BOTTIN_WEBHOOK_URL=https://discord.com/api/webhooks/REPLACE/ME
+# In-app job applications from /business
+DISCORD_APPLICATIONS_WEBHOOK_URL=https://discord.com/api/webhooks/REPLACE/ME
+# Discord application for the jobs-channel Connect account button
+DISCORD_PUBLIC_KEY=REPLACE_WITH_APPLICATION_PUBLIC_KEY
+DISCORD_BOT_TOKEN=REPLACE_WITH_BOT_TOKEN
+
+# Optional locally — production uses wrangler.jsonc vars
+# EMAIL_FORWARD_TO=compagnoneluca20@gmail.com
+
+# Supabase project → Settings → API
+SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
+# Server only. Never put this in the browser.
+SUPABASE_SECRET_KEY=YOUR_SECRET_KEY
+
+# Cloudflare Turnstile site key (public). The secret stays in the Supabase Auth captcha settings.
+TURNSTILE_SITE_KEY=

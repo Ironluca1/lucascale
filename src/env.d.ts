@@ -1,0 +1,20 @@
+interface Env {
+	DISCORD_WEBHOOK_URL: string;
+	DISCORD_EMAIL_WEBHOOK_URL: string;
+	DISCORD_JOBS_WEBHOOK_URL: string;
+	DISCORD_TRAEBING_WEBHOOK_URL: string;
+	DISCORD_BOTTIN_WEBHOOK_URL: string;
+	DISCORD_APPLICATIONS_WEBHOOK_URL: string;
+	DISCORD_PUBLIC_KEY: string;
+	DISCORD_BOT_TOKEN: string;
+	/** Verified Email Routing destination (Gmail). */
+	EMAIL_FORWARD_TO: string;
+	SUPABASE_URL: string;
+	SUPABASE_PUBLISHABLE_KEY: string;
+	SUPABASE_SECRET_KEY: string;
+	TURNSTILE_SITE_KEY: string;
+	PUBLIC_ORIGIN: string;
+	ASSETS: Fetcher;
+	EMAILS: KVNamespace;
+	EMAIL: SendEmail;
+}

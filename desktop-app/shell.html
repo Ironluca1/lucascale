@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LucaScale</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #181817;
+      --paper: #f8f7f3;
+      --muted: #565651;
+      --line: #d3d2cb;
+      --accent: #ff4c1c;
+      --brand: Syne, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--ink);
+      font: 500 14px/1.2 "Segoe UI", system-ui, sans-serif;
+      user-select: none;
+    }
+    .bar {
+      height: 44px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+      -webkit-app-region: drag;
+      app-region: drag;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-left: 12px;
+      min-width: 0;
+    }
+    .brand img {
+      width: 22px;
+      height: 22px;
+      flex: none;
+      border-radius: 3px;
+    }
+    .brand span {
+      font: 700 15px/1 var(--brand);
+      letter-spacing: -.03em;
+      white-space: nowrap;
+    }
+    .controls {
+      display: flex;
+      height: 100%;
+      -webkit-app-region: no-drag;
+      app-region: no-drag;
+    }
+    .controls button {
+      width: 46px;
+      height: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .controls button:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+    .controls button.close:hover { background: var(--accent); color: #100f0d; }
+    .controls svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div class="brand">
+      <img src="icon.png" alt="">
+      <span>LucaScale</span>
+    </div>
+    <div class="controls">
+      <button type="button" id="min" aria-label="Minimize">
+        <svg viewBox="0 0 12 12"><path d="M2 6h8"/></svg>
+      </button>
+      <button type="button" id="max" aria-label="Maximize">
+        <svg viewBox="0 0 12 12"><rect x="2.5" y="2.5" width="7" height="7" rx="0.5"/></svg>
+      </button>
+      <button type="button" class="close" id="close" aria-label="Close">
+        <svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3 3 9"/></svg>
+      </button>
+    </div>
+  </header>
+  <script>
+    const api = window.lucascaleShell;
+    document.getElementById("min").onclick = () => api.minimize();
+    document.getElementById("max").onclick = () => api.maximize();
+    document.getElementById("close").onclick = () => api.close();
+  </script>
+</body>
+</html>

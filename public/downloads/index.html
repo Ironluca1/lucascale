@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LucaScale Desktop download</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/logo-dark.png" type="image/png">
+  <style>
+    :root { font: 400 16px/1.5 "Instrument Sans", Arial, sans-serif; color: #181817; background: #f8f7f3; }
+    body { margin: 0; padding: 48px 24px; max-width: 40rem; }
+    h1 { font: 600 2rem/1.1 Syne, sans-serif; letter-spacing: -.03em; }
+    p, li { color: #565651; }
+    a { color: #b52e0b; }
+    code { background: #fff; padding: 2px 6px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>LucaScale Desktop</h1>
+  <p>The Windows app is an Electron shell (~75&nbsp;MB). It is too large for Cloudflare Worker static assets (25&nbsp;MB limit), so the build is not served from this folder until R2 hosting is enabled.</p>
+  <p><strong>For the team right now:</strong> run the file from your PC Downloads folder after build, or ask for <code>LucaScale-Desktop.exe</code>.</p>
+  <ul>
+    <li>UI loads live from <a href="/business/">/business</a> — website deploys update the app content.</li>
+    <li>Autostart = tray + Working heartbeat only (no window).</li>
+    <li>Requires <code>desktop_app_access</code> on your profile.</li>
+  </ul>
+  <p>Legacy heartbeat-only script (small): <a href="/downloads/lucascale-desktop.zip">lucascale-desktop.zip</a></p>
+  <p><a href="/">← lucascale.xyz</a></p>
+</body>
+</html>
